@@ -1,0 +1,6 @@
+@InstalacionEmta_HostAddress = http://localhost:5269
+
+GET {{InstalacionEmta_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
