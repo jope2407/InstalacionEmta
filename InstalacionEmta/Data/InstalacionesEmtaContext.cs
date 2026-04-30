@@ -26,7 +26,7 @@ public partial class InstalacionesEmtaContext : DbContext
 
     public virtual DbSet<Instalacione> Instalaciones { get; set; }
 
-    public virtual DbSet<InstalacionesTecnico> InstalacionesTecnicos { get; set; }
+    public virtual DbSet<InstalacionesTecnicos> InstalacionesTecnicos { get; set; }
 
     public virtual DbSet<Tecnico> Tecnicos { get; set; }
 
