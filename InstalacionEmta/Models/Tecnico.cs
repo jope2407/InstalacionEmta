@@ -12,9 +12,9 @@ public partial class Tecnico : BaseEntity
 
     public string? Telefono { get; set; }
 
-    public string? Especialidad { get; set; }
+    public string Especialidad { get; set; }
 
 
 
-    public virtual ICollection<InstalacionesTecnico> InstalacionesTecnicos { get; set; } = new List<InstalacionesTecnico>();
+    public virtual ICollection<InstalacionesTecnicos> InstalacionesTecnicos { get; set; } = new List<InstalacionesTecnicos>();
 }

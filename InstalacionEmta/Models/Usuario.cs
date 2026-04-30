@@ -5,7 +5,7 @@ namespace InstalacionEmta.Models;
 
 public partial class Usuario : BaseEntity
 {
-
+    
     public string Rol { get; set; } = null!;
 
     public string Nombre { get; set; } = null!;
@@ -22,5 +22,5 @@ public partial class Usuario : BaseEntity
 
     public virtual ICollection<CheckList> CheckLists { get; set; } = new List<CheckList>();
 
-    public virtual ICollection<Instalacione> Instalaciones { get; set; } = new List<Instalacione>();
+    public virtual ICollection<Instalaciones> Instalaciones { get; set; } = new List<Instalaciones>();
 }

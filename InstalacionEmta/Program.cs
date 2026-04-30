@@ -73,6 +73,29 @@ builder.Services.AddScoped<IPasswordHasher, PasswordHasherService>();
 builder.Services.AddScoped<ITokenService, TokenService>();
 builder.Services.AddScoped<IAuthService, AuthService>();
 
+
+builder.Services.AddScoped<ITecnicoRepository, TecnicoRepository>();
+builder.Services.AddScoped<ITecnicoService, TecnicoService>();
+
+builder.Services.AddScoped<IinstalacionTecnicoRepository, InstalacionTecnicoRepository>();
+builder.Services.AddScoped<IinstalacionTecnicoService, InstalacionTecnicoService>();
+
+builder.Services.AddScoped<IinstalacionRepository, InstalacionesRepository>();
+builder.Services.AddScoped<IinstalacionesService, InstalacionesService>();
+
+builder.Services.AddScoped<IEmpsesasInstaladorasRepository, EmpresaInstaladoraRepository>();
+builder.Services.AddScoped<IEmpresaInstaladoraService, EmpresaInstaladoraService>();
+
+builder.Services.AddScoped<ICheckListRepository, CheckListRepository>();
+builder.Services.AddScoped<ICheckListService, CheckListService>();
+
+builder.Services.AddScoped<ICategoriaRepository, CategoriaRepository>();
+builder.Services.AddScoped<ICategoriaService, CategoriaService>();
+
+builder.Services.AddScoped<IAcometidaRepository, AcometidaRepository>();
+builder.Services.AddScoped<IAcometidaService, AcometidaService>();
+
+
 // =========================
 // AutoMapper v16
 // =========================

@@ -14,7 +14,7 @@ public partial class CheckList : BaseEntity
 
     public int IdUsuarios { get; set; }
 
-    public virtual Instalacione IdInstalacionesNavigation { get; set; } = null!;
+    public virtual Instalaciones IdInstalacionesNavigation { get; set; } = null!;
 
     public virtual Usuario IdUsuariosNavigation { get; set; } = null!;
 }

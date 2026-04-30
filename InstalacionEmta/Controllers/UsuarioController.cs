@@ -16,12 +16,14 @@ namespace InstalacionEmta.Controllers
         {
             _usuarioService = usuarioService;
         }
-        [HttpGet]
+        [HttpGet("obtener todo")]
         public async Task<IActionResult> GetAll()
         {
             var lista = await _usuarioService.GetAllAsync();
             return Ok(lista);
         }
+
+
         [HttpGet("{id:int}")]
         public async Task<IActionResult> GetById(int id)
         {
@@ -61,5 +63,13 @@ namespace InstalacionEmta.Controllers
                 return NotFound(new { mensaje = "Usuario no encontrado" });
             return NoContent();
         }
+
+        [HttpGet]
+        public async Task<IActionResult> GetAll([FromQuery] PostQueryFilter filter)
+        {
+            var response = await _usuarioService.GetAllAsync(filter);
+            return Ok(response);
+        }
+
     }
 }

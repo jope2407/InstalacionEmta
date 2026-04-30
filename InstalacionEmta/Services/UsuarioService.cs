@@ -1,12 +1,13 @@
 ﻿using AutoMapper;
 using InstalacionEmta.Dtos;
+using InstalacionEmta.Helpers;
 using InstalacionEmta.Interfaces;
 using InstalacionEmta.Models;
 
 namespace InstalacionEmta.Services
 {
 
-    public class UsuarioService : IUsuarioService
+    public class UsuarioService : IUsuarioService 
     {
         private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
@@ -63,6 +64,8 @@ namespace InstalacionEmta.Services
                 return false;
 
             usuario.Nombre = dto.Nombre;
+            usuario.Apellido = dto.Apellido;
+            usuario.Carnet = dto.Carnet;
             usuario.Correo= dto.Correo;
             usuario.Rol = dto.Rol;
 
@@ -86,6 +89,16 @@ namespace InstalacionEmta.Services
             await _unitOfWork.SaveChangesAsync();
             return true;
         }
+
+        public async Task<ApiResponse<IEnumerable<UsuarioDto>>> GetAllAsync(PostQueryFilter filter)
+        {
+            var usuarios = await _unitOfWork.Usuarios.GetAllAsync(filter);
+            var usuariosDto = _mapper.Map<IEnumerable<UsuarioDto>>(usuarios);
+
+            return new ApiResponse<IEnumerable<UsuarioDto>>(usuariosDto, usuarios.MetaData);
+        }
+
+        
     }
 
 

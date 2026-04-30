@@ -8,7 +8,7 @@ public partial class Categoria : BaseEntity
 
     public string Nombre { get; set; } = null!;
 
-    public string? Descripcion { get; set; }
+    public string Descripcion { get; set; }
 
-    public virtual ICollection<Instalacione> Instalaciones { get; set; } = new List<Instalacione>();
+    public virtual ICollection<Instalaciones> Instalaciones { get; set; } = new List<Instalaciones>();
 }

@@ -1,4 +1,6 @@
-﻿using InstalacionEmta.Models;
+﻿using InstalacionEmta.Dtos;
+using InstalacionEmta.Helpers;
+using InstalacionEmta.Models;
 
 namespace InstalacionEmta.Interfaces
 {
@@ -9,5 +11,7 @@ namespace InstalacionEmta.Interfaces
         Task AddAsync(T entity);
         void Update(T entity);
         Task DeleteAsync(int id);
+
+   
     }
 }

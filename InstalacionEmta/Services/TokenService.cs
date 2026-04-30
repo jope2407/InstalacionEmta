@@ -50,7 +50,7 @@ namespace InstalacionEmta.Services
             {
                 Token = tokenString,
                 Nombre = usuario.Nombre,
-                Email = usuario.Correo,
+                Correo = usuario.Correo,
                 Rol = usuario.Rol,
                 Expiracion = expiration
             };

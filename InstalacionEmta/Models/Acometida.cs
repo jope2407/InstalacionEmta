@@ -16,5 +16,5 @@ public partial class Acometida : BaseEntity
 
     public int IdInstalaciones { get; set; }
 
-    public virtual Instalacione IdInstalacionesNavigation { get; set; } = null!;
+    public virtual Instalaciones IdInstalacionesNavigation { get; set; } = null!;
 }

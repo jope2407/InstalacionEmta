@@ -3,7 +3,7 @@ using System.Collections.Generic;
 
 namespace InstalacionEmta.Models;
 
-public partial class Instalacione : BaseEntity
+public partial class Instalaciones : BaseEntity
 {
 
     public string NumeroInstalacion { get; set; } = null!;
@@ -42,5 +42,5 @@ public partial class Instalacione : BaseEntity
 
     public virtual Usuario IdUsuariosNavigation { get; set; } = null!;
 
-    public virtual ICollection<InstalacionesTecnico> InstalacionesTecnicos { get; set; } = new List<InstalacionesTecnico>();
+    public virtual ICollection<InstalacionesTecnicos> InstalacionesTecnicos { get; set; } = new List<InstalacionesTecnicos>();
 }
