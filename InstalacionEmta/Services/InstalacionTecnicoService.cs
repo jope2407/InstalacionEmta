@@ -61,7 +61,7 @@ namespace InstalacionEmta.Services
             if (instalacionTecnico == null)
                 return false;
 
-            instalacionTecnico.TipoTecnico = dto.TipoTecnico;
+            instalacionTecnico.Tipo_Tecnico = dto.Tipo_Tecnico;
            
 
             _unitOfWork.InstalacionesTecnicos.Update(instalacionTecnico);

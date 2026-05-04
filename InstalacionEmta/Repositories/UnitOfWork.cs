@@ -16,6 +16,7 @@ namespace InstalacionEmta.Repositories
             private ICheckListRepository? _iCheckListRepository;
             private ICategoriaRepository? _iCategoriatRepository;
             private IAcometidaRepository? _iAcometidaRepository;
+            private IClienteRepository? _iClientesRepository;
 
         public UnitOfWork(InstalacionesEmtaContext context)
             {
@@ -42,6 +43,10 @@ namespace InstalacionEmta.Repositories
              
              public IAcometidaRepository Acometida
              => _iAcometidaRepository ??= new AcometidaRepository(_context);
+
+             public IClienteRepository Clientes
+             => _iClientesRepository ??= new ClienteRepository(_context);
+
              public async Task<int> SaveChangesAsync()
              {
                 return await _context.SaveChangesAsync();

@@ -11,5 +11,6 @@ namespace InstalacionEmta.Interfaces
         Task<bool> UpdateAsync(int id, InstalacionesUpdateDto dto);
         Task<bool> DeleteAsync(int id);
         Task<ApiResponse<IEnumerable<InstalacionesDto>>> GetAllAsync(PostQueryFilter filter);
+     
     }
 }

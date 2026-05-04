@@ -8,5 +8,7 @@ namespace InstalacionEmta.Interfaces
     {
         Task<Instalaciones?> GetByNumeroInstalacionAsync(string numeroInstalacion);
         Task<PagedList<Instalaciones>> GetAllAsync(PostQueryFilter filter);
+        
+
     }
 }

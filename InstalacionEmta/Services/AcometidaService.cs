@@ -39,7 +39,7 @@ namespace InstalacionEmta.Services
 
         public async Task<AcometidasDto> AddAsync(AcometidasCreateDto dto)
         {
-            var existe = await _unitOfWork.Acometida.GetByIdInstalacioneslAsync(dto.IdInstalaciones);
+            var existe = await _unitOfWork.Acometida.GetByIdInstalacioneslAsync(dto.Id_Instalaciones);
 
             var acometida = _mapper.Map<Acometida>(dto);
 
@@ -60,9 +60,9 @@ namespace InstalacionEmta.Services
             if (acometida == null)
                 return false;
 
-            acometida.FechaSolicitud = dto.FechaSolicitud;
-            acometida.FechaEjecucion = dto.FechaEjecucion;
-            acometida.SubirArchivo = dto.SubirArchivo;
+            acometida.Fecha_Solicitud = dto.FechaSolicitud;
+            acometida.Fecha_Ejecucion = dto.FechaEjecucion;
+            acometida.Subir_Archivo = dto.SubirArchivo;
             acometida.Imprimir = dto.Imprimir;
 
 

@@ -1,7 +1,7 @@
-﻿using System;
-using System.Collections.Generic;
-using InstalacionEmta.Models;
+﻿using InstalacionEmta.Models;
 using Microsoft.EntityFrameworkCore;
+using System;
+using System.Collections.Generic;
 
 namespace InstalacionEmta.Data;
 
@@ -22,6 +22,8 @@ public partial class InstalacionesEmtaContext : DbContext
 
     public virtual DbSet<CheckList> CheckLists { get; set; }
 
+    public virtual DbSet<Cliente> Clientes { get; set; }
+
     public virtual DbSet<EmpresasInstaladora> EmpresasInstaladoras { get; set; }
 
     public virtual DbSet<Instalaciones> Instalaciones { get; set; }
@@ -32,37 +34,26 @@ public partial class InstalacionesEmtaContext : DbContext
 
     public virtual DbSet<Usuario> Usuarios { get; set; }
 
-    protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
-#warning To protect potentially sensitive information in your connection string, you should move it out of source code. You can avoid scaffolding the connection string by using the Name= syntax to read it from configuration - see https://go.microsoft.com/fwlink/?linkid=2131148. For more guidance on storing connection strings, see https://go.microsoft.com/fwlink/?LinkId=723263.
-        => optionsBuilder.UseSqlServer("Data Source=PAOLITA\\SQLEXPRESS;Initial Catalog=InstalacionesEmta;Integrated Security=True;Encrypt=True;TrustServerCertificate=True;");
-
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.Entity<Acometida>(entity =>
         {
-            entity.HasKey(e => e.Id).HasName("PK__Acometid__3214EC07A2C01EF1");
+            entity.HasKey(e => e.Id).HasName("PKAcometid3214EC07CA03219F");
 
-            entity.Property(e => e.FechaEjecucion)
-                .HasColumnType("datetime")
-                .HasColumnName("Fecha_Ejecucion");
-            entity.Property(e => e.FechaSolicitud)
-                .HasColumnType("datetime")
-                .HasColumnName("Fecha_Solicitud");
-            entity.Property(e => e.IdInstalaciones).HasColumnName("Id_Instalaciones");
+            entity.Property(e => e.Fecha_Ejecucion).HasColumnType("datetime");
+            entity.Property(e => e.Fecha_Solicitud).HasColumnType("datetime");
             entity.Property(e => e.Imprimir).HasDefaultValue(false);
-            entity.Property(e => e.SubirArchivo)
-                .HasMaxLength(255)
-                .HasColumnName("Subir_Archivo");
+            entity.Property(e => e.Subir_Archivo).HasMaxLength(255);
 
             entity.HasOne(d => d.IdInstalacionesNavigation).WithMany(p => p.Acometida)
-                .HasForeignKey(d => d.IdInstalaciones)
+                .HasForeignKey(d => d.Id_Instalaciones)
                 .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK_Acometidas_Instalaciones");
+                .HasConstraintName("FKAcometidasInstalaciones");
         });
 
         modelBuilder.Entity<Categoria>(entity =>
         {
-            entity.HasKey(e => e.Id).HasName("PK__Categori__3214EC07C73773E1");
+            entity.HasKey(e => e.Id).HasName("PKCategori3214EC07834AC274");
 
             entity.Property(e => e.Descripcion).HasMaxLength(255);
             entity.Property(e => e.Nombre).HasMaxLength(100);
@@ -70,107 +61,98 @@ public partial class InstalacionesEmtaContext : DbContext
 
         modelBuilder.Entity<CheckList>(entity =>
         {
-            entity.HasKey(e => e.Id).HasName("PK__CheckLis__3214EC07F5EC7D3D");
+            entity.HasKey(e => e.Id).HasName("PKCheckLis3214EC07B2FF6F15");
 
-            entity.Property(e => e.IdInstalaciones).HasColumnName("Id_Instalaciones");
-            entity.Property(e => e.IdUsuarios).HasColumnName("Id_Usuarios");
             entity.Property(e => e.Observacion).HasMaxLength(255);
 
             entity.HasOne(d => d.IdInstalacionesNavigation).WithMany(p => p.CheckLists)
-                .HasForeignKey(d => d.IdInstalaciones)
+                .HasForeignKey(d => d.Id_Instalaciones)
                 .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK_CheckLists_Instalaciones");
+                .HasConstraintName("FKCheckListsInstalaciones");
 
             entity.HasOne(d => d.IdUsuariosNavigation).WithMany(p => p.CheckLists)
-                .HasForeignKey(d => d.IdUsuarios)
+                .HasForeignKey(d => d.Id_Usuarios)
                 .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK_CheckLists_Usuarios");
+                .HasConstraintName("FKCheckListsUsuarios");
+        });
+
+        modelBuilder.Entity<Cliente>(entity =>
+        {
+            entity.HasKey(e => e.Id).HasName("PKClientes3214EC073C7E87F6");
+
+            entity.Property(e => e.Apellidos).HasMaxLength(150);
+            entity.Property(e => e.Barrio).HasMaxLength(100);
+            entity.Property(e => e.Ci).HasMaxLength(20);
+            entity.Property(e => e.CodigoPlus).HasMaxLength(50);
+            entity.Property(e => e.Direccion).HasMaxLength(200);
+            entity.Property(e => e.Nombres).HasMaxLength(150);
+            entity.Property(e => e.Piso).HasMaxLength(20);
+            entity.Property(e => e.Razon_Social).HasMaxLength(150);
         });
 
         modelBuilder.Entity<EmpresasInstaladora>(entity =>
         {
-            entity.HasKey(e => e.Id).HasName("PK__Empresas__3214EC075C204AFB");
-
             entity.ToTable("Empresas_Instaladoras");
+            entity.HasKey(e => e.Id).HasName("PKEmpresas3214EC076F86A3F0");
 
             entity.Property(e => e.FechaRegistro)
                 .HasDefaultValueSql("(getdate())")
                 .HasColumnType("datetime");
             entity.Property(e => e.Nombre).HasMaxLength(150);
-            entity.Property(e => e.RazonSocial)
-                .HasMaxLength(150)
-                .HasColumnName("Razon_Social");
+            entity.Property(e => e.Razon_Social).HasMaxLength(150);
             entity.Property(e => e.Telefono).HasMaxLength(20);
         });
 
         modelBuilder.Entity<Instalaciones>(entity =>
         {
-            entity.HasKey(e => e.Id).HasName("PK__Instalac__3214EC0763B9DA95");
+            entity.HasKey(e => e.Id).HasName("PKInstalac3214EC07F0E6C8B2");
 
-            entity.Property(e => e.Barrio).HasMaxLength(100);
-            entity.Property(e => e.Ci).HasMaxLength(20);
-            entity.Property(e => e.CodigoPlus)
-                .HasMaxLength(50)
-                .HasColumnName("Codigo_Plus");
-            entity.Property(e => e.Direccion).HasMaxLength(200);
             entity.Property(e => e.Estado).HasMaxLength(50);
-            entity.Property(e => e.FechaIngreso)
-                .HasColumnType("datetime")
-                .HasColumnName("Fecha_Ingreso");
-            entity.Property(e => e.IdCategorias).HasColumnName("Id_Categorias");
-            entity.Property(e => e.IdEmpresas).HasColumnName("Id_Empresas");
-            entity.Property(e => e.IdUsuarios).HasColumnName("Id_Usuarios");
-            entity.Property(e => e.Nombres).HasMaxLength(150);
-            entity.Property(e => e.NumeroInstalacion)
-                .HasMaxLength(50)
-                .HasColumnName("Numero_Instalacion");
-            entity.Property(e => e.Piso).HasMaxLength(20);
-            entity.Property(e => e.RazonSocial)
-                .HasMaxLength(150)
-                .HasColumnName("Razon_Social");
+            entity.Property(e => e.Fecha_Ingreso).HasColumnType("datetime");
+            entity.Property(e => e.Numero_Instalacion).HasMaxLength(50);
 
             entity.HasOne(d => d.IdCategoriasNavigation).WithMany(p => p.Instalaciones)
-                .HasForeignKey(d => d.IdCategorias)
+                .HasForeignKey(d => d.Id_Categorias)
                 .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK_Instalacion_Categorias");
+                .HasConstraintName("FKInstalacionCategorias");
+
+            entity.HasOne(d => d.IdClienteNavigation).WithMany(p => p.Instalaciones)
+                .HasForeignKey(d => d.Id_Cliente)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FKInstalacionCliente");
 
             entity.HasOne(d => d.IdEmpresasNavigation).WithMany(p => p.Instalaciones)
-                .HasForeignKey(d => d.IdEmpresas)
+                .HasForeignKey(d => d.Id_Empresas)
                 .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK_Instalaciones_Empresas");
+                .HasConstraintName("FKInstalacionesEmpresas");
 
             entity.HasOne(d => d.IdUsuariosNavigation).WithMany(p => p.Instalaciones)
-                .HasForeignKey(d => d.IdUsuarios)
+                .HasForeignKey(d => d.Id_Usuarios)
                 .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK_Instalaciones_Usuarios");
+                .HasConstraintName("FKInstalacionesUsuarios");
         });
 
         modelBuilder.Entity<InstalacionesTecnicos>(entity =>
         {
-            entity.HasKey(e => e.Id).HasName("PK__Instalac__3214EC07FB513E01");
-
             entity.ToTable("Instalaciones_Tecnicos");
+            entity.HasKey(e => e.Id).HasName("PKInstalac3214EC072C737F14");
 
-            entity.Property(e => e.IdInstalaciones).HasColumnName("Id_Instalaciones");
-            entity.Property(e => e.IdTecnicos).HasColumnName("Id_Tecnicos");
-            entity.Property(e => e.TipoTecnico)
-                .HasMaxLength(100)
-                .HasColumnName("Tipo_Tecnico");
+            entity.Property(e => e.Tipo_Tecnico).HasMaxLength(100);
 
             entity.HasOne(d => d.IdInstalacionesNavigation).WithMany(p => p.InstalacionesTecnicos)
-                .HasForeignKey(d => d.IdInstalaciones)
+                .HasForeignKey(d => d.Id_Instalaciones)
                 .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK_IT_Instalaciones");
+                .HasConstraintName("FKITInstalaciones");
 
             entity.HasOne(d => d.IdTecnicosNavigation).WithMany(p => p.InstalacionesTecnicos)
-                .HasForeignKey(d => d.IdTecnicos)
+                .HasForeignKey(d => d.Id_Tecnicos)
                 .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK_IT_Tecnicos");
+                .HasConstraintName("FKITTecnicos");
         });
 
         modelBuilder.Entity<Tecnico>(entity =>
         {
-            entity.HasKey(e => e.Id).HasName("PK__Tecnicos__3214EC078890245F");
+            entity.HasKey(e => e.Id).HasName("PKTecnicos3214EC07ABE66C9F");
 
             entity.Property(e => e.Apellido).HasMaxLength(100);
             entity.Property(e => e.Especialidad).HasMaxLength(100);
@@ -180,9 +162,9 @@ public partial class InstalacionesEmtaContext : DbContext
 
         modelBuilder.Entity<Usuario>(entity =>
         {
-            entity.HasKey(e => e.Id).HasName("PK__Usuarios__3214EC0700E0F9FA");
+            entity.HasKey(e => e.Id).HasName("PKUsuarios3214EC07147D70E1");
 
-            entity.HasIndex(e => e.Correo, "UQ__Usuarios__60695A19A85EE736").IsUnique();
+            entity.HasIndex(e => e.Correo, "UQUsuarios60695A199C4BDBD0").IsUnique();
 
             entity.Property(e => e.Apellido).HasMaxLength(150);
             entity.Property(e => e.Carnet).HasMaxLength(50);

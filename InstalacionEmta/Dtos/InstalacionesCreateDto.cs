@@ -2,31 +2,23 @@
 {
     public class InstalacionesCreateDto
     {
-        public string NumeroInstalacion { get; set; } = null!;
+            public string Numero_Instalacion { get; set; } = null!;
 
-        public string Nombres { get; set; }
+            public DateTime Fecha_Ingreso { get; set; }
 
-        public string Ci { get; set; }
+            public string Estado { get; set; }
 
-        public string Barrio { get; set; }
+            public int Id_Cliente { get; set; }
 
-        public string CodigoPlus { get; set; }
+            public int Id_Categorias { get; set; }
 
-        public string Direccion { get; set; }
+            public int Id_Empresas { get; set; }
 
-        public string Piso { get; set; }
+            public int Id_Usuarios { get; set; }
 
-        public string RazonSocial { get; set; }
-
-        public DateTime? FechaIngreso { get; set; }
-
-        public string Estado { get; set; }
-        public int? IdCategorias { get; set; }
-
-        public int? IdEmpresas { get; set; }
-
-        public int? IdUsuarios { get; set; }
-
-
-    }
+        }
 }
+
+
+
+

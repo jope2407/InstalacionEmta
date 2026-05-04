@@ -2,32 +2,23 @@
 {
     public class InstalacionesDto
     {
-        public int? Id { get; set; } 
-        public string NumeroInstalacion { get; set; } = null!;
+        public int Id { get; set; }
 
-        public string? Nombres { get; set; } = string.Empty;
+        public string Numero_Instalacion { get; set; } = null!;
 
-        public string? Ci { get; set; } = string.Empty;
+        public DateTime Fecha_Ingreso { get; set; }
 
-        public string? Barrio { get; set; } = string.Empty;
+        public string Estado { get; set; }
 
-        public string? CodigoPlus { get; set; } = string.Empty;
+        public DateTime FechaRegistro { get; set; }
 
-        public string? Direccion { get; set; } = string.Empty;
+        public int Id_Cliente { get; set; }
 
-        public string? Piso { get; set; } = string.Empty;
+        public int Id_Categorias { get; set; }
 
-        public string? RazonSocial { get; set; } = string.Empty;
+        public int Id_Empresas { get; set; }
 
-        public DateTime? FechaIngreso { get; set; }
-
-        public string? Estado { get; set; } = string.Empty;
-
-        public int? IdCategorias { get; set; }
-
-        public int? IdEmpresas { get; set; }
-
-        public int? IdUsuarios { get; set; }
+        public int Id_Usuarios { get; set; }
 
     }
 }

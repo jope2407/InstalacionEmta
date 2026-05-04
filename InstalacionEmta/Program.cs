@@ -95,7 +95,8 @@ builder.Services.AddScoped<ICategoriaService, CategoriaService>();
 builder.Services.AddScoped<IAcometidaRepository, AcometidaRepository>();
 builder.Services.AddScoped<IAcometidaService, AcometidaService>();
 
-
+builder.Services.AddScoped<IClienteRepository, ClienteRepository>();
+builder.Services.AddScoped<IClienteService, ClientesService>();
 // =========================
 // AutoMapper v16
 // =========================

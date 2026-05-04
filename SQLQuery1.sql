@@ -1,5 +1,4 @@
-﻿
-CREATE TABLE Categorias (
+﻿CREATE TABLE Categorias (
     Id INT IDENTITY(1,1) PRIMARY KEY,
     Nombre NVARCHAR(100) NOT NULL,
     Descripcion NVARCHAR(255),
@@ -8,10 +7,10 @@ CREATE TABLE Categorias (
 );
 
 
-CREATE TABLE EmpresasInstaladoras (
+CREATE TABLE Empresas_Instaladoras (
     Id INT IDENTITY(1,1) PRIMARY KEY,
     Nombre NVARCHAR(150) NOT NULL,
-    RazonSocial NVARCHAR(150),
+    Razon_Social NVARCHAR(150),
     Telefono NVARCHAR(20),
     FechaRegistro DATETIME DEFAULT GETDATE(),
     Borrado BIT 
@@ -43,42 +42,53 @@ CREATE TABLE Tecnicos (
     Borrado BIT
 );
 
- 
-CREATE TABLE Instalaciones (
+CREATE TABLE Clientes (
     Id INT IDENTITY(1,1) PRIMARY KEY,
-    NumeroInstalacion NVARCHAR(50) NOT NULL,
-    Nombres NVARCHAR(150),
+    Nombres NVARCHAR(150) NOT NULL,
+    Apellidos NVARCHAR(150) NOT NULL,
     Ci NVARCHAR(20),
     Barrio NVARCHAR(100),
     CodigoPlus NVARCHAR(50),
     Direccion NVARCHAR(200),
     Piso NVARCHAR(20),
-    RazonSocial NVARCHAR(150),
-    FechaIngreso DATETIME,
+    Razon_Social NVARCHAR(150),
+    FechaRegistro DATE,
+    Borrado BIT
+);
+
+ 
+CREATE TABLE Instalaciones (
+    Id INT IDENTITY(1,1) PRIMARY KEY,
+    Numero_Instalacion NVARCHAR(50) NOT NULL,
+
+    Fecha_Ingreso DATETIME,
     Estado NVARCHAR(50),
     FechaRegistro DATE,
     Borrado BIT,
 
+    Id_Cliente INT NOT NULL,
     Id_Categorias INT NOT NULL,
     Id_Empresas INT NOT NULL,
     Id_Usuarios INT NOT NULL,
+
+    CONSTRAINT FK_Instalacion_Cliente
+        FOREIGN KEY (Id_Cliente) REFERENCES Clientes(Id),
 
     CONSTRAINT FK_Instalacion_Categorias 
         FOREIGN KEY (Id_Categorias) REFERENCES Categorias(Id),
 
     CONSTRAINT FK_Instalaciones_Empresas
-        FOREIGN KEY (Id_Empresas) REFERENCES EmpresasInstaladoras(Id),
+        FOREIGN KEY (Id_Empresas) REFERENCES Empresas_Instaladoras(Id),
 
     CONSTRAINT FK_Instalaciones_Usuarios
         FOREIGN KEY (Id_Usuarios) REFERENCES Usuarios(Id)
 );
 
-
 CREATE TABLE Acometidas (
     Id INT IDENTITY(1,1) PRIMARY KEY,
-    FechaSolicitud DATETIME,
-    FechaEjecucion DATETIME,
-    SubirArchivo NVARCHAR(255),
+    Fecha_Solicitud DATETIME,
+    Fecha_Ejecucion DATETIME,
+    Subir_Archivo NVARCHAR(255),
     Imprimir BIT DEFAULT 0,
     FechaRegistro DATE,
     Borrado BIT,
@@ -109,9 +119,9 @@ CREATE TABLE CheckLists (
 );
 
 
-CREATE TABLE InstalacionesTecnicos (
+CREATE TABLE Instalaciones_Tecnicos (
     Id INT IDENTITY(1,1) PRIMARY KEY,
-    TipoTecnico NVARCHAR(100),
+    Tipo_Tecnico NVARCHAR(100),
     FechaRegistro Date,
     Borrado BIT, 
 

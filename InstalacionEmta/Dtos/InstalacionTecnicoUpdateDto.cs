@@ -2,9 +2,6 @@
 {
     public class InstalacionTecnicoUpdateDto
     {
-       
-     
-
-        public string TipoTecnico { get; set; } = string.Empty;
+        public string Tipo_Tecnico { get; set; } = string.Empty;
     }
 }

@@ -3,11 +3,11 @@
     public class InstalacionTecnicoDto
     {
         public int Id { get; set; }
-        public int IdInstalaciones { get; set; } 
+        public int Id_Instalaciones { get; set; } 
 
-        public int IdTecnicos { get; set; } 
+        public int Id_Tecnicos { get; set; } 
 
-        public string TipoTecnico { get; set; } = string.Empty;
+        public string Tipo_Tecnico { get; set; } = string.Empty;
         public DateTime FechaRegistro { get; set; } 
 
     }

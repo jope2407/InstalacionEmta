@@ -17,7 +17,7 @@ namespace InstalacionEmta.Repositories
         public async Task<Instalaciones?> GetByNumeroInstalacionAsync(string numeroInstalacion)
         {
             return await _context.Instalaciones
-            .FirstOrDefaultAsync(x => x.NumeroInstalacion == numeroInstalacion && x.Borrado == false);
+            .FirstOrDefaultAsync(x => x.Numero_Instalacion == numeroInstalacion && x.Borrado == false);
 
         }
 
@@ -34,12 +34,13 @@ namespace InstalacionEmta.Repositories
                 query = query.Where(x =>
 
                    
-                    x.Nombres.ToLower().Contains(buscar) ||
-                    x.Ci.ToLower().Contains(buscar)
+                    x.Numero_Instalacion.ToString().ToLower().Contains(buscar) 
                 );
             }
 
             return await PagedList<Instalaciones>.CreateAsync(query, filter.PageNumber, filter.PageSize);
         }
+
+      
     }
 }

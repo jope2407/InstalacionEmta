@@ -1,4 +1,5 @@
-﻿using System;
+﻿
+using System;
 using System.Collections.Generic;
 
 namespace InstalacionEmta.Models;
@@ -6,37 +7,27 @@ namespace InstalacionEmta.Models;
 public partial class Instalaciones : BaseEntity
 {
 
-    public string NumeroInstalacion { get; set; } = null!;
+    public string Numero_Instalacion { get; set; } = null!;
 
-    public string? Nombres { get; set; }
+    public DateTime Fecha_Ingreso { get; set; }
 
-    public string? Ci { get; set; }
+    public string Estado { get; set; }
 
-    public string? Barrio { get; set; }
+    public int Id_Cliente { get; set; }
 
-    public string? CodigoPlus { get; set; }
+    public int Id_Categorias { get; set; }
 
-    public string? Direccion { get; set; }
+    public int Id_Empresas { get; set; }
 
-    public string? Piso { get; set; }
-
-    public string? RazonSocial { get; set; }
-
-    public DateTime? FechaIngreso { get; set; }
-
-    public string? Estado { get; set; }
-
-    public int IdCategorias { get; set; }
-
-    public int IdEmpresas { get; set; }
-
-    public int IdUsuarios { get; set; }
+    public int Id_Usuarios { get; set; }
 
     public virtual ICollection<Acometida> Acometida { get; set; } = new List<Acometida>();
 
     public virtual ICollection<CheckList> CheckLists { get; set; } = new List<CheckList>();
 
     public virtual Categoria IdCategoriasNavigation { get; set; } = null!;
+
+    public virtual Cliente IdClienteNavigation { get; set; } = null!;
 
     public virtual EmpresasInstaladora IdEmpresasNavigation { get; set; } = null!;
 

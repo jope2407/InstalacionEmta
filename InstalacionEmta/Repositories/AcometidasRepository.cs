@@ -16,7 +16,7 @@ namespace InstalacionEmta.Repositories
         public async Task<Acometida?> GetByIdInstalacioneslAsync(int idInstalaciones)
         {
             return await _context.Acometidas
-            .FirstOrDefaultAsync(x => x.IdInstalaciones == idInstalaciones && x.Borrado == false);
+            .FirstOrDefaultAsync(x => x.Id_Instalaciones == idInstalaciones && x.Borrado == false);
 
         }
 
@@ -32,14 +32,14 @@ namespace InstalacionEmta.Repositories
                 if (DateTime.TryParse(filter.Buscar, out var fecha))
                 {
                     query = query.Where(x =>
-                        (x.FechaSolicitud.HasValue && x.FechaSolicitud.Value.Date == fecha.Date) ||
-                        (x.FechaEjecucion.HasValue && x.FechaEjecucion.Value.Date == fecha.Date)
+                        (x.Fecha_Solicitud.HasValue && x.Fecha_Solicitud.Value.Date == fecha.Date) ||
+                        (x.Fecha_Ejecucion.HasValue && x.Fecha_Ejecucion    .Value.Date == fecha.Date)
                     );
                 }
                 // Si no es fecha → no filtra nada (opcional)
             }
 
-            query = query.OrderByDescending(x => x.FechaSolicitud);
+            query = query.OrderByDescending(x => x.Fecha_Solicitud);
 
             return await PagedList<Acometida>.CreateAsync(
                 query,

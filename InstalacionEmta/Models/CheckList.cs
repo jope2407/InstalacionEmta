@@ -10,9 +10,9 @@ public partial class CheckList : BaseEntity
 
     public string? Observacion { get; set; }
 
-    public int IdInstalaciones { get; set; }
+    public int Id_Instalaciones { get; set; }
 
-    public int IdUsuarios { get; set; }
+    public int Id_Usuarios { get; set; }
 
     public virtual Instalaciones IdInstalacionesNavigation { get; set; } = null!;
 

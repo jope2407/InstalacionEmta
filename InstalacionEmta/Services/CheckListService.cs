@@ -40,7 +40,7 @@ namespace InstalacionEmta.Services
 
         public async Task<CheckListDto> AddAsync(CheckListCreateDto dto)
         {
-            var existe = await _unitOfWork.CheckList.GetByIdInstalacioneslAsync(dto.IdInstalaciones);
+            var existe = await _unitOfWork.CheckList.GetByIdInstalacioneslAsync(dto.Id_Instalaciones);
 
             var checkList = _mapper.Map<CheckList>(dto);
 

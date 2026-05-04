@@ -10,6 +10,7 @@
         ICheckListRepository CheckList { get; }
         ICategoriaRepository Categoria { get; }
         IAcometidaRepository Acometida { get; }
+        IClienteRepository Clientes { get; }
         Task<int> SaveChangesAsync();
     }
    

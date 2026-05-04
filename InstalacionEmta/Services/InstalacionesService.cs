@@ -38,7 +38,7 @@ namespace InstalacionEmta.Services
 
         public async Task<InstalacionesDto> AddAsync(InstalacionesCreateDto dto)
         {
-            var existe = await _unitOfWork.Instalaciones.GetByNumeroInstalacionAsync(dto.NumeroInstalacion);
+            var existe = await _unitOfWork.Instalaciones.GetByNumeroInstalacionAsync(dto.Numero_Instalacion);
 
             var instalaciones = _mapper.Map<Instalaciones>(dto);
 
@@ -59,15 +59,8 @@ namespace InstalacionEmta.Services
             var instalaciones = await _unitOfWork.Instalaciones.GetByIdAsync(id);
             if (instalaciones == null)
                 return false;
-            instalaciones.NumeroInstalacion = dto.NumeroInstalacion;
-            instalaciones.Nombres = dto.Nombres;
-            instalaciones.Ci = dto.Ci;
-            instalaciones.Barrio = dto.Barrio;
-            instalaciones.CodigoPlus = dto.CodigoPlus;
-            instalaciones.Direccion = dto.Direccion;
-            instalaciones.Piso = dto.Piso;
-            instalaciones.RazonSocial = dto.RazonSocial;
-            instalaciones.FechaIngreso = dto.FechaIngreso;
+            instalaciones.Numero_Instalacion = dto.Numero_Instalacion;
+            instalaciones.Fecha_Ingreso = dto.Fecha_Ingreso;
             instalaciones.Estado = dto.Estado;
 
 
@@ -95,5 +88,7 @@ namespace InstalacionEmta.Services
 
             return new ApiResponse<IEnumerable<InstalacionesDto>>(instalacionDto, instalacion.MetaData);
         }
+
+       
     }
 }

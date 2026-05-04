@@ -68,5 +68,7 @@ namespace InstalacionEmta.Controllers
             var response = await _iInstalacionesService.GetAllAsync(filter);
             return Ok(response);
         }
+
+       
     }
 }

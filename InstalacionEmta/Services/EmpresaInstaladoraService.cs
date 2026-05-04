@@ -61,7 +61,7 @@ namespace InstalacionEmta.Services
                 return false;
 
             empresaInstaladora.Nombre = dto.Nombre;
-            empresaInstaladora.RazonSocial = dto.RazonSocial;
+            empresaInstaladora.Razon_Social = dto.Razon_Social;
             empresaInstaladora.Telefono = dto.Telefono;
            
 

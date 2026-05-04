@@ -14,10 +14,10 @@ namespace InstalacionEmta.Repositories
         {
         }
 
-        public async Task<CheckList?> GetByIdInstalacioneslAsync(int idInstalaciones)
+        public async Task<CheckList?> GetByIdInstalacioneslAsync(int id_Instalaciones)
         {
             return await _context.CheckLists
-            .FirstOrDefaultAsync(x => x.IdInstalaciones == idInstalaciones && x.Borrado == false);
+            .FirstOrDefaultAsync(x => x.Id_Instalaciones == id_Instalaciones && x.Borrado == false);
 
         }
 
@@ -30,7 +30,7 @@ namespace InstalacionEmta.Repositories
             {
                 if (int.TryParse(filter.Buscar, out int idBusqueda))
                 {
-                    query = query.Where(x => x.IdInstalaciones == idBusqueda);
+                    query = query.Where(x => x.Id_Instalaciones == idBusqueda);
                 }
             }
 

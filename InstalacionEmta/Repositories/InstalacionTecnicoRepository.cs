@@ -16,7 +16,7 @@ namespace InstalacionEmta.Repositories
         public async Task<InstalacionesTecnicos?> GetByTipoTecnicoAsync(string tipoTecnico)
         {
             return await _context.InstalacionesTecnicos
-                .FirstOrDefaultAsync(x => x.TipoTecnico == tipoTecnico && x.Borrado == false);
+                .FirstOrDefaultAsync(x => x.Tipo_Tecnico == tipoTecnico && x.Borrado == false);
         }
 
         ///usuariobuscador
@@ -30,7 +30,7 @@ namespace InstalacionEmta.Repositories
 
                 query = query.Where(x =>
                    
-                    x.TipoTecnico.ToLower().Contains(buscar));
+                    x.Tipo_Tecnico.ToLower().Contains(buscar));
             }
 
             return await PagedList<InstalacionesTecnicos>.CreateAsync(query, filter.PageNumber, filter.PageSize);

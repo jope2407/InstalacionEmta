@@ -2,9 +2,9 @@
 {
     public class InstalacionTecnicoCreateDto
     {
-        public int IdInstalaciones { get; set; }
+        public int Id_Instalaciones { get; set; }
 
-        public int IdTecnicos { get; set; }
-        public string TipoTecnico { get; set; } = string.Empty;
+        public int Id_Tecnicos { get; set; }
+        public string Tipo_Tecnico { get; set; } = string.Empty;
     }
 }
