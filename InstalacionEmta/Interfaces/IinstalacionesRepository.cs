@@ -8,7 +8,10 @@ namespace InstalacionEmta.Interfaces
     {
         Task<Instalaciones?> GetByNumeroInstalacionAsync(string numeroInstalacion);
         Task<PagedList<Instalaciones>> GetAllAsync(PostQueryFilter filter);
-        
+
+
+        Task<IEnumerable<Instalaciones>> ContarPorRangoAsync(DateTime desde, DateTime hasta);
+
 
     }
 }

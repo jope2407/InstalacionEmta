@@ -2,6 +2,7 @@
 using InstalacionEmta.Helpers;
 using InstalacionEmta.Models;
 using Microsoft.AspNetCore.Mvc;
+using System.Linq.Expressions;
 
 namespace InstalacionEmta.Interfaces
 {
@@ -9,6 +10,10 @@ namespace InstalacionEmta.Interfaces
     {
         Task<CheckList?> GetByIdInstalacioneslAsync(int idInstalaciones);
         Task<PagedList<CheckList>> GetAllAsync(PostQueryFilter filter);
+
+        Task AddAsync(CheckList checklist);
+
+        Task<bool> AnyAsync(Expression<Func<CheckList, bool>> predicate);
     }
     
 }

@@ -31,7 +31,8 @@ namespace InstalacionEmta.Controllers
             return Ok(acometida);
         }
         [HttpPost]
-        public async Task<IActionResult> Create([FromBody] AcometidasCreateDto dto)
+        [Consumes("multipart/form-data")]
+        public async Task<IActionResult> Create([FromForm] AcometidasCreateDto dto)
         {
             if (!ModelState.IsValid)
                 return BadRequest(ModelState);

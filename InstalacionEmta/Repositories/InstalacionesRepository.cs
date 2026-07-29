@@ -41,6 +41,16 @@ namespace InstalacionEmta.Repositories
             return await PagedList<Instalaciones>.CreateAsync(query, filter.PageNumber, filter.PageSize);
         }
 
-      
+        public async Task<IEnumerable<Instalaciones>> ContarPorRangoAsync(DateTime desde, DateTime hasta)
+        {
+            return _context.Instalaciones
+                .Where(x => x.Fecha_Ingreso.Date >= desde.Date &&
+                            x.Fecha_Ingreso.Date <= hasta.Date).
+                            Include(x=> x.IdClienteNavigation).
+                            Include(x=> x.IdCategoriasNavigation).
+                            Include(x=> x.IdEmpresasNavigation).
+                            Include(x=> x.IdUsuariosNavigation);
+               
+        }
     }
 }

@@ -90,5 +90,32 @@ namespace InstalacionEmta.Services
 
             return new ApiResponse<IEnumerable<CheckListDto>>(checkListDto, checkLists.MetaData);
         }
+
+        // INSTALACION 
+
+        public async Task CrearAsync(CheckListDto dto)
+        {
+            // 🔥 VALIDACIÓN (AQUÍ VA)
+            var existe = await _unitOfWork.CheckList
+                .AnyAsync(x => x.Id_Instalaciones == dto.Id_Instalaciones);
+
+            if (existe)
+            {
+                throw new Exception("Ya existe checklist para esta instalación");
+            }
+
+            // 🔥 CREACIÓN
+            var checklist = new CheckList
+            {
+                Confirmacion = dto.Confirmacion,
+                Observacion = dto.Observacion,
+                Id_Instalaciones = dto.Id_Instalaciones,
+                Id_Usuarios = dto.Id_Usuarios,
+                FechaRegistro = DateTime.Now
+            };
+
+            await _unitOfWork.CheckList.AddAsync(checklist);
+            await _unitOfWork.SaveChangesAsync();
+        }
     }
 }

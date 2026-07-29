@@ -41,9 +41,39 @@ namespace InstalacionEmta.Services
         {
             var existe = await _unitOfWork.Acometida.GetByIdInstalacioneslAsync(dto.Id_Instalaciones);
 
+            // Opcional: validar si ya existe una acometida para esa instalación
+            // if (existe != null)
+            //     throw new Exception("Ya existe una acometida para esta instalación.");
+
+            string rutaArchivo = string.Empty;
+
+            if (dto.Documento != null && dto.Documento.Length > 0)
+            {
+                // Nombre único para el archivo
+                var nombreArchivo = Guid.NewGuid().ToString() + Path.GetExtension(dto.Documento.FileName);
+
+                // Carpeta donde se guardará
+                var carpeta = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "Uploads", "Acometidas");
+
+                if (!Directory.Exists(carpeta))
+                {
+                    Directory.CreateDirectory(carpeta);
+                }
+
+                var rutaCompleta = Path.Combine(carpeta, nombreArchivo);
+
+                using (var stream = new FileStream(rutaCompleta, FileMode.Create))
+                {
+                    await dto.Documento.CopyToAsync(stream);
+                }
+
+                // Ruta que se guardará en la base de datos
+                rutaArchivo = "/Uploads/Acometidas/" + nombreArchivo;
+            }
+
             var acometida = _mapper.Map<Acometida>(dto);
 
-
+            acometida.Subir_Archivo = rutaArchivo;
 
             await _unitOfWork.Acometida.AddAsync(acometida);
             await _unitOfWork.SaveChangesAsync();

@@ -3,6 +3,7 @@ using InstalacionEmta.Dtos;
 using InstalacionEmta.Helpers;
 using InstalacionEmta.Interfaces;
 using InstalacionEmta.Models;
+using InstalacionEmta.Repositories;
 
 namespace InstalacionEmta.Services
 {
@@ -90,5 +91,32 @@ namespace InstalacionEmta.Services
         }
 
        
+        //contador
+        public async Task<IEnumerable<InstalacionReporteDto>> ContarPorRangoAsync(DateTime desde, DateTime hasta)
+        {
+           var instalaciones = _unitOfWork.Instalaciones.ContarPorRangoAsync(desde, hasta).Result;
+
+
+            var instalacionDtos = instalaciones.Select(instalacion => new InstalacionReporteDto
+            {
+                Id = instalacion.Id,
+                Numero_Instalacion = instalacion.Numero_Instalacion,
+                Fecha_Ingreso = instalacion.Fecha_Ingreso,
+                Estado = instalacion.Estado,
+                FechaRegistro = instalacion.FechaRegistro,
+
+                Nombre_Cliente = instalacion.IdClienteNavigation?.Nombres ?? "",
+                Nombre_Categorias = instalacion.IdCategoriasNavigation?.Nombre ?? "",
+                Nombre_Empresas = instalacion.IdEmpresasNavigation?.Nombre ?? "",
+                Nombre_Usuarios = instalacion.IdUsuariosNavigation?.Nombre ?? ""
+            }).ToList();
+
+            return instalacionDtos;
+        }
+
+        //checklist
+
+
+
     }
 }

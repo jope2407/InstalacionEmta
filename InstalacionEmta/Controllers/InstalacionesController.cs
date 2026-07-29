@@ -69,6 +69,13 @@ namespace InstalacionEmta.Controllers
             return Ok(response);
         }
 
-       
+        [HttpGet("contador")]
+        public async Task<IActionResult> Contador(DateTime desde, DateTime hasta)
+        {
+            var total = await _iInstalacionesService.ContarPorRangoAsync(desde, hasta);
+            return Ok(total);
+        }
+
+
     }
 }

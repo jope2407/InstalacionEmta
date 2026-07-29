@@ -4,6 +4,7 @@ using InstalacionEmta.Helpers;
 using InstalacionEmta.Interfaces;
 using InstalacionEmta.Models;
 using Microsoft.EntityFrameworkCore;
+using System.Linq.Expressions;
 
 namespace InstalacionEmta.Repositories
 {
@@ -37,7 +38,10 @@ namespace InstalacionEmta.Repositories
             return await PagedList<CheckList>.CreateAsync(query, filter.PageNumber, filter.PageSize);
         }
 
-
+        public async Task<bool> AnyAsync(Expression<Func<CheckList, bool>> predicate)
+        {
+            return await _context.CheckLists.AnyAsync(predicate);
+        }
 
     }
 }

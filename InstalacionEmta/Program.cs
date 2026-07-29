@@ -160,6 +160,7 @@ app.MapGet("/", context =>
 // Middleware general
 // =========================
 app.UseHttpsRedirection();
+app.UseStaticFiles();
 
 app.UseCors("PermitirTodo");
 
